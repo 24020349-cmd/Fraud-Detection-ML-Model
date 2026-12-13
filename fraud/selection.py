@@ -1,10 +1,10 @@
 import pandas as pd
+
 from sklearn.feature_selection import mutual_info_classif
 from sklearn.metrics import roc_auc_score
 from sklearn.preprocessing import OrdinalEncoder
 
 from . import config as C
-
 
 def score_features(X_train, y_train, seed):
     X_num = X_train.copy()
@@ -31,7 +31,8 @@ def top_mi(scores, k):
     return list(scores["Feature"][:k])
 
 def top_auc(scores, k):
-    ranked = scores.dropna().sort_values(["Adjusted AUC", "Feature"], ascending=[False, True])
+    valid = scores.dropna()
+    ranked = valid.sort_values(["Adjusted AUC", "Feature"], ascending=[False, True])
     return list(ranked["Feature"][:k])
 
 def low_features(scores):

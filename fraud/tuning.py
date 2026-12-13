@@ -12,7 +12,11 @@ def evaluate(model, preprocessor, X_train, y_train, X_dev, y_dev):
     train_matrix = preprocessor.fit_transform(X_train)
     dev_matrix = preprocessor.transform(X_dev)
     model = clone(model)
-    early_stopping = model.get_params().get("early_stopping_rounds") is not None
+    rounds = model.get_params().get("early_stopping_rounds")
+    if rounds is not None:
+        early_stopping = True
+    else:
+        early_stopping = False
 
     start = perf_counter()
     if early_stopping:
@@ -32,11 +36,12 @@ def evaluate(model, preprocessor, X_train, y_train, X_dev, y_dev):
 
 def evaluate_3fold(model, preprocessor, X, y):
     folds = StratifiedKFold(n_splits=3, shuffle=True, random_state=C.INNER_SEED)
-    rows = [
-        evaluate(model, preprocessor, X.iloc[tr], y.iloc[tr], X.iloc[va], y.iloc[va])
-        for tr, va in folds.split(X, y)]
+    rows = []
+    for tr, va in folds.split(X, y):
+        X_train, y_train = X.iloc[tr], y.iloc[tr]
+        X_val, y_val = X.iloc[va], y.iloc[va]
+        rows.append(evaluate(model, preprocessor, X_train, y_train, X_val, y_val))
     return pd.DataFrame(rows).mean().to_dict()
-
 
 def rank(rows):
     return pd.DataFrame(rows).sort_values(["AUC", "AP"], ascending=False).reset_index(drop=True)

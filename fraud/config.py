@@ -21,7 +21,7 @@ BOOLEAN = [
     "is_foreign_transaction", "is_new_merchant", "used_vpn", "ip_country_mismatch",
     "billing_shipping_mismatch", "is_ai_generated_scam_attempt"]
 
-# Step 3 (nhóm cột để scale)
+# Step 3 (phân loại các cột numeric để scale)
 LOG_SCALE = [                      
     "amount_usd", "distance_from_home_km", "account_balance_usd", "velocity_score",
     "merchant_risk_score", "hours_since_last_txn", "txn_count_last_24h"]
@@ -45,7 +45,7 @@ FE_ONLY_SCALE = FE_SQUARED
 FE_KEEP_RAW = [
     "velocity_is_zero", "has_cvv_retry", "risk_flag_count",
     "foreign_and_ip_mismatch", "no_auth_and_new_merchant"]
-MI_CONTINUOUS = MI_CONTINUOUS + FE_LOG_SCALE + ["velocity_score_sq", "merchant_risk_sq", "log_amount_sq"]
+MI_CONTINUOUS = MI_CONTINUOUS + FE_LOG_SCALE + ["velocity_score_sq", "merchant_risk_sq", "log_amount_sq"] 
 
 # Step 6 (tinh chỉnh tham số)
 TUNE_SEED = 101
@@ -83,7 +83,7 @@ XGB_PARAMS = {
     "scale_pos_weight": 1.0,
     "n_jobs": N_JOBS}
 
-LR_TUNED = {**LR_PARAMS, "C": 0.05, "solver": "liblinear", "l1_ratio": 1.0, "max_iter": 500}
+LR_TUNED = {**LR_PARAMS, "C": 0.05, "solver": "liblinear", "l1_ratio": 1.0}
 
 XGB_TUNED = {
     **XGB_PARAMS,

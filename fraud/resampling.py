@@ -5,7 +5,6 @@ from sklearn.preprocessing import StandardScaler
 from . import config as C
 from .features import add_features
 
-
 class ScaledSMOTENC(SMOTENC):
     def fit_resample(self, X, y):
         raw = X[C.NUMERIC + C.CATEGORICAL + C.BOOLEAN]
@@ -22,4 +21,6 @@ class ScaledSMOTENC(SMOTENC):
             new[col] = new[col].round(decimals).astype(raw[col].dtype)
 
         X_out = pd.concat([raw, new], ignore_index=True)
-        return add_features(X_out)[list(X.columns)], y_res
+        X_out = add_features(X_out)
+        X_out = X_out[list(X.columns)]
+        return X_out, y_res

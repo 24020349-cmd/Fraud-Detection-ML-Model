@@ -1,7 +1,7 @@
 from time import perf_counter
-
 import numpy as np
 import pandas as pd
+
 from sklearn.base import clone
 from sklearn.compose import ColumnTransformer
 from sklearn.linear_model import LogisticRegression
@@ -14,7 +14,6 @@ from sklearn.preprocessing import FunctionTransformer, OneHotEncoder, StandardSc
 
 from . import config as C
 
-
 def load_data():
     train = pd.read_csv(C.DATA_DIR / "train.csv")
     test = pd.read_csv(C.DATA_DIR / "test.csv")
@@ -23,7 +22,6 @@ def load_data():
     y = train[C.TARGET].astype(int)
     X_test = test.drop(columns=["id"])
     return X, y, X_test
-
 
 def bool_to_int(df):
     return df.astype(int)
