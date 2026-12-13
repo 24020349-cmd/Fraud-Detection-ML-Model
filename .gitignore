@@ -1,0 +1,16 @@
+playground-series-s6e11/
+
+__pycache__/
+*.py[cod]
+*$py.class
+
+.venv/
+venv/
+env/
+
+.ipynb_checkpoints/
+
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
